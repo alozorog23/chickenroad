@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Turbo Quest — Mobiles Spielkonzept</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff8e1;color:#141414}
+a{color:inherit}
+
+.popup{position:fixed;inset:0;background:radial-gradient(circle at 20% 18%,rgba(255,206,0,.35),transparent 28%),radial-gradient(circle at 82% 30%,rgba(221,0,0,.28),transparent 30%),linear-gradient(135deg,#050505,#151515 45%,#dd0000);z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px}
+.popup a{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-decoration:none;color:white;padding:22px}
+.popup-box{width:min(470px,100%);background:rgba(17,17,17,.94);border:3px solid #ffce00;border-radius:36px;padding:40px 26px;text-align:center;position:relative;box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 42px rgba(255,206,0,.22);overflow:hidden}
+.popup-box:before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,#000,#dd0000,#ffce00)}
+.close{position:absolute;top:15px;right:15px;border-radius:50%;width:44px;height:44px;background:rgba(0,0,0,.72);color:white;border:2px solid rgba(255,255,255,.85);font-size:25px;z-index:5;cursor:pointer}
+.age{width:122px;height:122px;margin:8px auto 25px;border-radius:50%;background:white;color:#111;border:9px solid #dd0000;display:grid;place-items:center;font-size:40px;font-weight:900;box-shadow:0 0 0 9px rgba(255,206,0,.22)}
+.popup h2{font-size:33px;line-height:1.15;margin:0 0 15px;color:white}
+.popup p{font-size:17px;line-height:1.6;color:#e5e7eb;margin:0}
+.popup-btn{background:#ffce00;color:#111;padding:22px;border-radius:20px;font-size:21px;font-weight:900;margin-top:28px;box-shadow:0 10px 0 #a16207,0 20px 36px rgba(0,0,0,.32)}
+.popup-note{font-size:12px!important;color:#9ca3af!important;margin-top:16px!important}
+
+.hero{min-height:100vh;background:linear-gradient(135deg,#111 0%,#2a2a2a 42%,#dd0000 100%);display:grid;place-items:center;text-align:center;color:white;padding:28px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 22% 22%,rgba(255,206,0,.18),transparent 27%),radial-gradient(circle at 80% 45%,rgba(221,0,0,.34),transparent 30%)}
+.hero-inner{position:relative;z-index:1;max-width:960px}
+.hero-card{background:rgba(0,0,0,.45);border:3px solid #ffce00;border-radius:38px;padding:52px 34px;box-shadow:0 34px 95px rgba(0,0,0,.45)}
+.hero-mark{width:108px;height:108px;margin:0 auto 24px;border-radius:28px;background:#fff;color:#111;border:7px solid #dd0000;display:grid;place-items:center;font-size:42px;font-weight:900;transform:rotate(-4deg)}
+.tag,.label{margin:0 0 12px;color:#dd0000;text-transform:uppercase;letter-spacing:.09em;font-size:13px;font-weight:900}
+.hero .tag{color:#ffce00}
+h1{font-size:clamp(54px,9vw,104px);line-height:.88;margin:0 0 18px;letter-spacing:-4px}
+.lead{font-size:21px;line-height:1.6;color:#f3f4f6;max-width:780px;margin:0 auto}
+.cta-row{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta{background:#ffce00;color:#111;text-decoration:none;font-weight:900;padding:18px 28px;border-radius:999px;box-shadow:0 10px 0 #9a5b00}
+.cta.secondary{background:transparent;color:white;border:2px solid #ffce00;box-shadow:none}
+
+.header{position:static;background:#111;color:#fff;border-bottom:6px solid #ffce00;padding:22px max(18px,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-size:26px;font-weight:900}.brand span{color:#ffce00;margin-left:4px}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-weight:800}
+
+.section{padding:78px max(18px,calc((100% - 1160px)/2))}
+.white{background:#fff}.cream{background:#fff3c4}.dark{background:#111;color:white}.dark h2{color:white}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}
+h2{font-size:clamp(32px,4.4vw,56px);line-height:1.04;color:#111;margin:0 0 18px;letter-spacing:-1px}
+p{font-size:17px;line-height:1.75;margin:0}
+.visual{min-height:340px;border-radius:36px;display:grid;place-items:center;font-size:112px;background:radial-gradient(circle at 30% 24%,rgba(255,206,0,.55),transparent 28%),linear-gradient(135deg,#dd0000,#111);box-shadow:0 24px 65px rgba(17,17,17,.2)}
+.visual.alt{background:radial-gradient(circle at 72% 30%,rgba(255,206,0,.48),transparent 28%),linear-gradient(135deg,#111,#333)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px}
+.card{background:#fff8e1;border:1px solid #f3d36b;border-radius:26px;padding:26px;box-shadow:0 14px 36px rgba(17,17,17,.08)}
+.white .card{background:#fff8e1}
+.dark .card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:white}
+.card span{font-size:40px}
+.card h3{font-size:22px;margin:14px 0 10px;color:#111}
+.dark .card h3{color:white}
+.steps{display:grid;gap:18px;margin-top:30px}
+.step{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:22px;padding:22px;border-left:8px solid #dd0000;box-shadow:0 13px 34px rgba(17,17,17,.08)}
+.step b{width:40px;height:40px;border-radius:50%;background:#111;color:#ffce00;display:grid;place-items:center;flex:0 0 auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:32px}
+.stat{background:#111;color:white;border-radius:26px;padding:26px;text-align:center;border-bottom:6px solid #ffce00}
+.stat strong{display:block;font-size:38px;color:#ffce00;margin-bottom:8px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:32px}
+.time-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:24px}
+.time-item strong{display:block;color:#ffce00;font-size:32px;margin-bottom:10px}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.faq-item{background:white;border-radius:24px;padding:26px;border:1px solid #f3d36b;box-shadow:0 12px 32px rgba(17,17,17,.07)}
+.faq-item h3{margin:0 0 10px;font-size:22px}
+.legal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.legal{background:white;border-radius:24px;padding:26px;border:1px solid #f3d36b;box-shadow:0 12px 32px rgba(17,17,17,.07)}
+.legal h3{margin:0 0 12px;font-size:22px}
+.footer{background:#111;color:#e5e7eb;text-align:center;padding:36px 18px}
+.footer a{color:#ffce00;text-decoration:none;font-weight:800;margin:0 8px}
+
+@media(max-width:850px){
+.header{justify-content:center;text-align:center}
+nav{justify-content:center}
+.split,.grid,.stats,.timeline,.faq,.legal-grid{grid-template-columns:1fr}
+.section{padding:56px 18px}
+.hero-card{padding:38px 22px}
+.visual{min-height:240px;font-size:84px}
+h1{letter-spacing:-2px}
+}
+</style>
+</head>
+<body>
+
+<div class="popup" id="popup">
+  <a href="https://goin.click/?account=1601">
+    <div class="popup-box">
+      <button class="close" id="close">×</button>
+      <div class="age">18+</div>
+      <h2>Altersbestätigung</h2>
+      <p>Diese Inhalte sind für volljährige Besucher bestimmt. Tippen Sie auf den Bildschirm, um fortzufahren.</p>
+      <div class="popup-btn">Ich bin 18+ — Weiter</div>
+      <p class="popup-note">Nur das × schließt dieses Fenster.</p>
+    </div>
+  </a>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-card">
+      <div class="hero-mark">★</div>
+      <p class="tag">Mobile Game • Reaktion • Timing</p>
+      <h1>Turbo Quest</h1>
+      <p class="lead">Ein modernes mobiles Spielkonzept mit schnellen Runden, klaren Aufgaben und dynamischen Herausforderungen für kurze Spielmomente.</p>
+      <div class="cta-row">
+        <a class="cta" href="#konzept">Spiel entdecken</a>
+        <a class="cta secondary" href="#mechanik">Mehr erfahren</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<header class="header">
+  <div class="brand">Turbo<span>Quest</span></div>
+  <nav>
+    <a href="#konzept">Konzept</a>
+    <a href="#mechanik">Mechanik</a>
+    <a href="#welt">Spielwelt</a>
+    <a href="#faq">FAQ</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<main>
+<section id="konzept" class="section white split">
+  <div>
+    <p class="label">Spielkonzept</p>
+    <h2>Schneller Einstieg, klare Orientierung</h2>
+    <p>Turbo Quest wurde für Besucher entwickelt, die ohne lange Erklärung direkt verstehen möchten, worum es geht. Kurze Spielmomente, eindeutige Ziele und ein moderner Aufbau sorgen für ein leicht zugängliches Erlebnis auf dem Smartphone.</p>
+    <br>
+    <p>Das Grundprinzip bleibt bewusst einfach: beobachten, reagieren, den richtigen Moment finden und die nächste Etappe sauberer meistern.</p>
+  </div>
+  <div class="visual">🎮</div>
+</section>
+
+<section id="mechanik" class="section cream">
+  <p class="label">Mechanik</p>
+  <h2>Was Turbo Quest ausmacht</h2>
+  <div class="grid">
+    <article class="card"><span>⚡</span><h3>Schnelle Reaktion</h3><p>Kurze Aktionen halten den Ablauf aktiv und machen jede Runde direkt verständlich.</p></article>
+    <article class="card"><span>🎯</span><h3>Klares Ziel</h3><p>Der Spieler erkennt sofort, welche Aufgabe im Mittelpunkt steht und wie die nächste Verbesserung erreicht wird.</p></article>
+    <article class="card"><span>📈</span><h3>Fortschritt</h3><p>Jede Runde kann zu besseren Ergebnissen, saubererem Timing und neuen Etappen führen.</p></article>
+  </div>
+</section>
+
+<section id="welt" class="section dark split">
+  <div class="visual alt">🚀</div>
+  <div>
+    <p class="label">Spielwelt</p>
+    <h2>Dynamisch, modern und mobil gedacht</h2>
+    <p>Die Spielwelt setzt auf starke Kontraste, klare Signale und einfache visuelle Hinweise. Dadurch bleibt Turbo Quest auch auf kleinen Bildschirmen übersichtlich und vermittelt sofort ein aktives Arcade-Gefühl.</p>
+    <br>
+    <p>Statt komplizierter Menüs steht ein schneller Ablauf im Vordergrund: öffnen, verstehen, reagieren und verbessern.</p>
+  </div>
+</section>
+
+<section class="section white">
+  <p class="label">Spielablauf</p>
+  <h2>Von der ersten Runde bis zur Verbesserung</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><p>Der Spieler startet mit einer einfachen Aufgabe und erkennt sofort die zentrale Herausforderung.</p></div>
+    <div class="step"><b>2</b><p>Neue Muster und schnellere Situationen erhöhen die Aufmerksamkeit und sorgen für Abwechslung.</p></div>
+    <div class="step"><b>3</b><p>Durch Wiederholung verbessert sich das Timing, wodurch jede Runde kontrollierter wirkt.</p></div>
+    <div class="step"><b>4</b><p>Fortschrittsstufen geben Orientierung und machen die Entwicklung sichtbar.</p></div>
+  </div>
+</section>
+
+<section class="section cream">
+  <p class="label">Warum es funktioniert</p>
+  <h2>Optimiert für kurze mobile Aufmerksamkeit</h2>
+  <div class="stats">
+    <div class="stat"><strong>1</strong><p>Klare Startidee</p></div>
+    <div class="stat"><strong>3</strong><p>Kernmechaniken</p></div>
+    <div class="stat"><strong>5+</strong><p>Informationsbereiche</p></div>
+    <div class="stat"><strong>100%</strong><p>Mobile Fokus</p></div>
+  </div>
+</section>
+
+<section class="section dark">
+  <p class="label">Rundenstruktur</p>
+  <h2>Ein einfacher Ablauf für wiederkehrende Motivation</h2>
+  <div class="timeline">
+    <div class="time-item"><strong>01</strong><p>Aufgabe erkennen und den ersten Schritt planen.</p></div>
+    <div class="time-item"><strong>02</strong><p>Im richtigen Moment reagieren und Fehler vermeiden.</p></div>
+    <div class="time-item"><strong>03</strong><p>Ergebnis vergleichen und kleine Verbesserungen sehen.</p></div>
+    <div class="time-item"><strong>04</strong><p>Nächste Runde mit besserem Timing starten.</p></div>
+  </div>
+</section>
+
+<section id="faq" class="section white">
+  <p class="label">FAQ</p>
+  <h2>Häufige Fragen</h2>
+  <div class="faq">
+    <div class="faq-item"><h3>Worum geht es bei Turbo Quest?</h3><p>Turbo Quest ist ein mobiles Spielkonzept rund um Reaktion, Timing und klare Herausforderungen.</p></div>
+    <div class="faq-item"><h3>Ist die Seite für Smartphones geeignet?</h3><p>Ja, die Darstellung nutzt große Flächen, kurze Texte und klare Navigation für kleine Bildschirme.</p></div>
+    <div class="faq-item"><h3>Warum gibt es eine Altersbestätigung?</h3><p>Die Bestätigung stellt sicher, dass der Besucher den Hinweis vor dem Fortfahren bewusst wahrnimmt.</p></div>
+    <div class="faq-item"><h3>Was macht das Spielprinzip einfach?</h3><p>Der Ablauf ist schnell verständlich: Aufgabe erkennen, reagieren, verbessern und die nächste Etappe erreichen.</p></div>
+  </div>
+</section>
+
+<section id="kontakt" class="section cream">
+  <p class="label">Rechtliche Hinweise</p>
+  <h2>Impressum, Datenschutz und Kontakt</h2>
+  <div class="legal-grid">
+    <div class="legal"><h3>Impressum</h3><p>Turbo Quest Media<br>Musterstraße 12<br>10115 Berlin<br>Deutschland</p></div>
+    <div class="legal"><h3>Datenschutz</h3><p>Diese Seite informiert über ein digitales Spielkonzept. Personenbezogene Daten werden nur im technisch notwendigen Umfang verarbeitet.</p></div>
+    <div class="legal"><h3>Kontakt</h3><p>Fragen zum Inhalt der Seite können an folgende Adresse gesendet werden:<br>kontakt@turboquest.example</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+© 2026 Turbo Quest. Alle Rechte vorbehalten.<br><br>
+<a href="#kontakt">Impressum</a>
+<a href="#kontakt">Datenschutz</a>
+<a href="#kontakt">Kontakt</a>
+</footer>
+
+<script>
+document.getElementById("close").onclick=function(e){
+  e.preventDefault();
+  e.stopPropagation();
+  document.getElementById("popup").style.display="none";
+};
+</script>
+
+</body>
+</html>
